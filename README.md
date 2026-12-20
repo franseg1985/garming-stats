@@ -191,6 +191,31 @@ Estos valores se guardan en tu navegador y afectan a los cálculos de zonas, TSS
 
 ---
 
+## Plan de rodillo (opcional)
+
+La página **Plan rodillo** lee tus datos de `public/data/training_plan.json`. Git ignora ese archivo, así que no se publica. Créalo con tus valores (los de este ejemplo son inventados):
+
+```json
+{
+  "start": "2030-01-07",
+  "maxHR": 200,
+  "zones": [[100, 119], [120, 139], [140, 159], [160, 179], [180, 200]],
+  "targets": {
+    "tempo": [145, 155],
+    "tempoLong": [145, 157],
+    "threshold": [160, 170],
+    "thresholdLong": [160, 173],
+    "vo2": 175
+  }
+}
+```
+
+- `start`: lunes de la semana 1.
+- `zones`: pulso mínimo y máximo de Z1 a Z5.
+- `targets`: pulso objetivo de las series. `vo2` es el mínimo.
+
+---
+
 ## Problemas frecuentes
 
 ### "ERROR: Set GARMIN_EMAIL and GARMIN_PASSWORD in .env"
