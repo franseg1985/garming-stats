@@ -34,10 +34,13 @@ export default function ActivityMap({ coords, sport = 'other', height = 320 }: P
         attributionControl: false,
       })
 
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-        maxZoom: 19,
-        attribution: '© OpenStreetMap contributors © CARTO',
-      }).addTo(map)
+      L.tileLayer(
+        'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+        {
+          maxZoom: 19,
+          attribution: '© OpenStreetMap contributors',
+        }
+      ).addTo(map)
 
       const color = SPORT_COLORS[sport] ?? '#3b82f6'
       const polyline = L.polyline(coords, { color, weight: 3, opacity: 0.9 })

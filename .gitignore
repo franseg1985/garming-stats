@@ -37,3 +37,15 @@ dist/data/**
 *.njsproj
 *.sln
 *.sw?
+
+# Python
+__pycache__/
+
+# Sesiones locales de Claude
+claude-501/
+
+# Notas personales de entrenamiento (datos de salud)
+plan_entrenamiento.md
+
+# Credenciales del login, por si AUTH_FILE apunta al proyecto
+auth.json

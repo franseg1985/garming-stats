@@ -1,0 +1,12 @@
+.git
+.idea
+.env
+.env.*
+!.env.example
+node_modules
+dist
+public/data
+fetch/__pycache__
+**/__pycache__
+claude-501
+*.log

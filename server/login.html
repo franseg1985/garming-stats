@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garmin Stats · Acceso</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 1rem;
+         background: #020617; color: #e2e8f0; font: 16px/1.5 system-ui, sans-serif; }
+  form { width: 100%; max-width: 22rem; padding: 2rem; background: #0f172a;
+         border: 1px solid #334155; border-radius: .75rem; }
+  h1 { margin: 0 0 1.5rem; font-size: 1.25rem; color: #60a5fa; }
+  label { display: block; margin-bottom: 1rem; font-size: .875rem; color: #94a3b8; }
+  input { display: block; width: 100%; margin-top: .25rem; padding: .625rem .75rem; font: inherit;
+          color: #f1f5f9; background: #020617; border: 1px solid #475569; border-radius: .5rem; }
+  button { width: 100%; padding: .625rem; font: inherit; font-weight: 600; color: #fff;
+           background: #2563eb; border: 0; border-radius: .5rem; cursor: pointer; }
+  button:hover { background: #1d4ed8; }
+  input:focus-visible, button:focus-visible { outline: 2px solid #60a5fa; outline-offset: 2px; }
+  [role=alert] { margin: 0 0 1rem; font-size: .875rem; color: #fca5a5; }
+</style>
+</head>
+<body>
+<form method="post" action="/login">
+  <h1>Garmin Stats</h1>
+  <!--MESSAGE-->
+  <input type="text" name="username" value="garmin-stats" autocomplete="username" hidden>
+  <label>Contraseña
+    <input type="password" name="password" autocomplete="current-password" required autofocus>
+  </label>
+  <label>Código de verificación
+    <input type="text" name="code" inputmode="numeric" autocomplete="one-time-code"
+           pattern="[0-9]{3} ?[0-9]{3}" title="6 dígitos de tu app de autenticación" required>
+  </label>
+  <button type="submit">Entrar</button>
+</form>
+</body>
+</html>

@@ -11,6 +11,7 @@ import { useWeeklyLoad } from '../hooks/useWeeklyLoad'
 import RadialProgress from '../components/RadialProgress'
 import FormBadge from '../components/FormBadge'
 import DeltaBadge from '../components/DeltaBadge'
+import SyncButton from '../components/SyncButton'
 import {
   AreaChart, Area, XAxis, Tooltip, ResponsiveContainer,
   RadarChart, Radar, PolarGrid, PolarAngleAxis,
@@ -30,7 +31,10 @@ function EmptyScreen() {
   return (
     <div className="flex-1 p-8 max-w-2xl">
       <div className="bg-amber-950/40 border border-amber-800/50 rounded-xl p-6">
-        <h2 className="text-amber-300 font-medium text-lg mb-2">Sin datos de Garmin</h2>
+        <div className="flex items-start justify-between gap-4 mb-2">
+          <h2 className="text-amber-300 font-medium text-lg">Sin datos de Garmin</h2>
+          <SyncButton />
+        </div>
         <div className="bg-slate-900 rounded-lg p-4 font-mono text-sm text-slate-300 space-y-1 mt-3">
           <div>cp .env.example .env</div>
           <div>cd fetch && pip install -r requirements.txt</div>
@@ -89,6 +93,8 @@ export default function Dashboard() {
             </div>
           </div>
 
+          <div className="flex items-start gap-6">
+          <SyncButton />
           {/* VO2max */}
           {stats?.vo2maxHistory?.length ? (
             <div className="text-right">
@@ -99,6 +105,7 @@ export default function Dashboard() {
               <div className="text-xs text-slate-500">ml/kg/min</div>
             </div>
           ) : null}
+          </div>
         </div>
 
         {/* CTL / ATL radials + streak */}
@@ -135,7 +142,7 @@ export default function Dashboard() {
               </div>
             )}
             <div className="text-right">
-              <div className="text-xs text-slate-500">{stats?.totalActivities ?? activities.length} actividades</div>
+              <div className="text-xs text-slate-500">{activities.length} actividades</div>
               {stats?.syncedAt && (
                 <div className="text-xs text-slate-600">
                   Sync: {new Date(stats.syncedAt).toLocaleDateString('es-ES', { day: 'numeric', month: 'short' })}

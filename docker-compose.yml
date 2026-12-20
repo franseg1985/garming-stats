@@ -1,0 +1,29 @@
+services:
+  garmin-stats:
+    build: .
+    image: garmin-stats:latest
+    container_name: garmin-stats
+    restart: unless-stopped
+    # GARMIN_EMAIL / GARMIN_PASSWORD
+    env_file: .env
+    environment:
+      # Owner of the data files (use `id -u` / `id -g` of your host user
+      # if you also edit ./public/data from the host, e.g. with rsync)
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-1000}
+      - PORT=8081
+      # Server rejects any client outside private/loopback ranges (403).
+      # Set to 1 only if you put a trusted HTTPS reverse proxy in front
+      # (it must send X-Forwarded-Proto so the session cookie is Secure).
+      - ALLOW_PUBLIC_CLIENTS=0
+    ports:
+      # Bind to the homelab's LAN IP (e.g. LAN_IP=192.168.1.50 in .env)
+      # so the port is never exposed on other interfaces.
+      - "${LAN_IP:-0.0.0.0}:${HOST_PORT:-8081}:8081"
+    volumes:
+      - ./public/data:/app/public/data
+      - garmin-home:/app/home
+
+volumes:
+  garmin-data:
+  garmin-home:

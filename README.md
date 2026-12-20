@@ -116,7 +116,36 @@ Solo hace falta hacerlo **una vez** (o cuando cambien las dependencias del proye
 
 ---
 
-### 6. Abrir la app
+### 6. Configurar el acceso (contraseña + código del móvil)
+
+Solo tú puedes entrar en la app. Necesitas una app de autenticación en el móvil (Google Authenticator, Aegis, 1Password…).
+
+```bash
+python3 server/auth.py setup
+```
+
+1. Elige una contraseña de 12 caracteres o más.
+2. Escanea el código QR con la app de autenticación.
+3. Escribe el código de 6 dígitos para confirmar.
+
+Con Docker:
+
+```bash
+docker compose build
+docker compose run --rm garmin-stats python server/auth.py setup
+docker compose up -d
+```
+
+- Las credenciales se guardan en `~/.garmin-stats/auth.json`, fuera del proyecto (en Docker, en el volumen `garmin-home`).
+- La sesión dura 7 días. También se cierra al reiniciar el servidor.
+- Tras 5 intentos fallidos, esa IP queda bloqueada 15 minutos.
+- **¿Has perdido la contraseña o el móvil?** Repite `setup`. Las sesiones abiertas se cierran.
+- **Si entras desde otro equipo, usa HTTPS** (un proxy inverso como Caddy). Con HTTP, la contraseña y la sesión viajan sin cifrar por la red.
+- `npm run dev` y `npm run preview` son solo para tu propio ordenador: no uses `--host`, porque Vite sirve los archivos del proyecto sin login.
+
+---
+
+### 7. Abrir la app
 
 ```bash
 npm run dev
@@ -230,6 +259,7 @@ Estos archivos contienen datos personales o credenciales. El `.gitignore` ya los
 | `.env` | Email y contraseña de Garmin Connect | Acceso total a tu cuenta |
 | `public/data/` | Actividades, estadísticas y rutas GPS | Ubicación exacta, salud, hábitos |
 | `dist/data/` | Copia de los datos al hacer `npm run build` | Igual que arriba |
+| `~/.garmin-stats/auth.json` (en tu home) | Hash de la contraseña y clave 2FA de la app | Acceso al panel |
 | `~/.garth/` (en tu home) | Tokens de sesión de Garmin | Acceso a la API sin contraseña |
 
 **Datos sensibles dentro de los JSON:**

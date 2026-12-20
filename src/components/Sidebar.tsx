@@ -1,5 +1,6 @@
 import { NavLink } from 'react-router-dom'
 import { useActivityStore } from '../stores/activityStore'
+import { logout } from '../utils/api'
 
 const NAV = [
   { to: '/', label: 'Dashboard', icon: '◉' },
@@ -45,6 +46,14 @@ export default function Sidebar() {
           </NavLink>
         ))}
       </nav>
+
+      <button
+        onClick={logout}
+        className="mx-2 mb-2 flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-slate-400 hover:text-slate-200 hover:bg-slate-800 transition-colors"
+      >
+        <span className="text-base">⏻</span>
+        Cerrar sesión
+      </button>
 
       {/* Sync info */}
       {stats && (
