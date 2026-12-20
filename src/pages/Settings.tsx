@@ -10,7 +10,7 @@ export default function Settings() {
   }
 
   return (
-    <div className="flex-1 p-6 overflow-y-auto max-w-xl">
+    <div className="flex-1 p-4 md:p-6 overflow-y-auto max-w-xl">
       <h1 className="text-xl font-bold text-slate-100 mb-1">Ajustes</h1>
       <p className="text-sm text-slate-500 mb-8">Parámetros fisiológicos para los cálculos de zonas y TSS.</p>
 
@@ -56,7 +56,7 @@ export default function Settings() {
               min={3}
               max={8}
               onChange={e => set('thresholdPace', Number(e.target.value) * 60 + (settings.thresholdPace % 60))}
-              className="w-20 bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200"
+              className="w-20 bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-base sm:text-sm text-slate-200"
             />
             <span className="text-slate-500">min</span>
             <input
@@ -65,7 +65,7 @@ export default function Settings() {
               min={0}
               max={59}
               onChange={e => set('thresholdPace', Math.floor(settings.thresholdPace / 60) * 60 + Number(e.target.value))}
-              className="w-20 bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200"
+              className="w-20 bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-base sm:text-sm text-slate-200"
             />
             <span className="text-slate-500">seg /km</span>
           </div>
@@ -102,7 +102,7 @@ function Field({
           min={min}
           max={max}
           onChange={e => onChange(Number(e.target.value))}
-          className="w-28 bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200"
+          className="w-28 bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-base sm:text-sm text-slate-200"
         />
         <span className="text-slate-500 text-sm">{unit}</span>
         <input
@@ -111,7 +111,7 @@ function Field({
           max={max}
           value={value}
           onChange={e => onChange(Number(e.target.value))}
-          className="flex-1 accent-blue-500"
+          className="flex-1 min-w-0 accent-blue-500"
         />
       </div>
       {hint && <p className="text-xs text-slate-600 mt-1">{hint}</p>}

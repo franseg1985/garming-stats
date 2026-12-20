@@ -29,7 +29,7 @@ function LoadingScreen() {
 
 function EmptyScreen() {
   return (
-    <div className="flex-1 p-8 max-w-2xl">
+    <div className="flex-1 p-4 md:p-8 max-w-2xl">
       <div className="bg-amber-950/40 border border-amber-800/50 rounded-xl p-6">
         <div className="flex items-start justify-between gap-4 mb-2">
           <h2 className="text-amber-300 font-medium text-lg">Sin datos de Garmin</h2>
@@ -73,13 +73,13 @@ export default function Dashboard() {
     <div className="flex-1 overflow-y-auto bg-[#080f1e]">
 
       {/* ── Hero ─────────────────────────────────────────────────────────── */}
-      <div className="relative overflow-hidden px-6 pt-7 pb-6"
+      <div className="relative overflow-hidden px-4 md:px-6 pt-5 md:pt-7 pb-6"
         style={{ background: 'linear-gradient(135deg, #0f172a 0%, #0c1a3a 50%, #0f172a 100%)' }}>
         <div className="absolute top-0 left-1/4 w-96 h-48 rounded-full opacity-10 blur-3xl pointer-events-none"
           style={{ background: tsbColor }} />
 
         {/* Form title row */}
-        <div className="flex items-start justify-between mb-6">
+        <div className="flex flex-wrap items-start justify-between gap-4 mb-6">
           <div>
             <div className="text-xs text-slate-500 uppercase tracking-widest mb-1">Estado de forma</div>
             <div className="flex items-center gap-3">
@@ -109,7 +109,7 @@ export default function Dashboard() {
         </div>
 
         {/* CTL / ATL radials + streak */}
-        <div className="flex items-center gap-8 mb-6">
+        <div className="flex flex-wrap items-center gap-x-8 gap-y-4 mb-6">
           <div className="flex items-center gap-3">
             <RadialProgress value={ctl} max={100} color="#3b82f6" size={72} stroke={6}>
               <span className="text-base font-bold text-blue-300">{Math.round(ctl)}</span>
@@ -130,7 +130,7 @@ export default function Dashboard() {
             </div>
           </div>
 
-          <div className="flex items-center gap-3 ml-auto">
+          <div className="flex items-center justify-between gap-3 w-full sm:w-auto sm:ml-auto">
             {streak > 1 && (
               <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl border"
                 style={{ borderColor: '#f59e0b40', background: '#f59e0b10' }}>
@@ -141,7 +141,7 @@ export default function Dashboard() {
                 </div>
               </div>
             )}
-            <div className="text-right">
+            <div className="sm:text-right">
               <div className="text-xs text-slate-500">{activities.length} actividades</div>
               {stats?.syncedAt && (
                 <div className="text-xs text-slate-600">
@@ -183,12 +183,12 @@ export default function Dashboard() {
       </div>
 
       {/* ── Body ─────────────────────────────────────────────────────────── */}
-      <div className="px-6 py-5 space-y-5">
+      <div className="px-4 md:px-6 py-5 space-y-5">
 
         {/* Week comparison */}
         <section>
           <SectionHeader left="Esta semana" right="vs semana anterior" />
-          <div className="grid grid-cols-4 gap-3">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
             {[
               { label: 'Sesiones',    value: week.count,            prev: lastWeek.count,            fmt: (v: number) => String(v),              unit: '' },
               { label: 'Distancia',   value: week.distance,         prev: lastWeek.distance,         fmt: (v: number) => v.toFixed(1),           unit: 'km' },
@@ -207,7 +207,7 @@ export default function Dashboard() {
         </section>
 
         {/* Sport rings + Zone radar */}
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
 
           <div className="bg-slate-800/50 border border-slate-700/40 rounded-xl p-5">
             <div className="text-xs text-slate-500 uppercase tracking-wider mb-4">Volumen · últimos 30 días</div>
@@ -270,7 +270,7 @@ export default function Dashboard() {
             {weeklyLoad.map((w, i) => {
               const isCurrentWeek = i === weeklyLoad.length - 1
               return (
-                <div key={w.week} className="flex-1 flex flex-col items-center" title={`${w.week}: ${w.tss} TSS`}>
+                <div key={w.week} className="flex-1 h-full flex flex-col justify-end items-center" title={`${w.week}: ${w.tss} TSS`}>
                   <div
                     className="w-full rounded-t transition-all"
                     style={{
@@ -299,7 +299,7 @@ export default function Dashboard() {
               <Link
                 key={a.id}
                 to={`/activity/${a.id}`}
-                className="flex items-center gap-4 px-4 py-3 rounded-xl border border-slate-700/40 bg-slate-800/30 hover:bg-slate-800/70 hover:border-slate-600/50 transition-all group"
+                className="flex flex-wrap sm:flex-nowrap items-center gap-x-4 gap-y-2 px-4 py-3 rounded-xl border border-slate-700/40 bg-slate-800/30 hover:bg-slate-800/70 hover:border-slate-600/50 transition-all group"
               >
                 <div className="w-2 h-2 rounded-full shrink-0"
                   style={{ background: sportColor(a.sport), boxShadow: `0 0 6px ${sportColor(a.sport)}88` }} />
@@ -312,7 +312,7 @@ export default function Dashboard() {
                   </div>
                 </div>
 
-                <div className="flex items-center gap-5 shrink-0 text-right">
+                <div className="flex items-center justify-between gap-5 w-full pl-6 sm:w-auto sm:pl-0 shrink-0 sm:text-right">
                   {a.distance > 0 && (
                     <div>
                       <div className="text-sm font-bold text-slate-200">
@@ -366,11 +366,11 @@ function SectionHeader({
   rightLink?: { to: string; label: string }
 }) {
   return (
-    <div className="flex items-center justify-between mb-3">
+    <div className="flex items-center justify-between gap-3 mb-3">
       <div className="text-xs text-slate-500 uppercase tracking-widest">{left}</div>
       {right && <div className="text-xs text-slate-600">{right}</div>}
       {rightLink && (
-        <Link to={rightLink.to} className="text-xs text-blue-400 hover:text-blue-300">{rightLink.label}</Link>
+        <Link to={rightLink.to} className="shrink-0 text-xs text-blue-400 hover:text-blue-300">{rightLink.label}</Link>
       )}
     </div>
   )

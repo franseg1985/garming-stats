@@ -19,7 +19,7 @@ const RAMP_COLOR: Record<string, string> = { ok: '#3b82f6', warn: '#eab308', hig
 // ─── Section wrapper ──────────────────────────────────────────────────────────
 function Section({ title, sub, children }: { title: string; sub?: string; children: React.ReactNode }) {
   return (
-    <div className="bg-slate-800/60 border border-slate-700/50 rounded-xl p-5">
+    <div className="bg-slate-800/60 border border-slate-700/50 rounded-xl p-4 md:p-5">
       <div className="mb-4">
         <div className="text-sm font-medium text-slate-200">{title}</div>
         {sub && <div className="text-xs text-slate-500 mt-0.5">{sub}</div>}
@@ -70,7 +70,7 @@ export default function PerformanceAnalysis() {
   }
 
   return (
-    <div className="flex-1 p-6 overflow-y-auto">
+    <div className="flex-1 p-4 md:p-6 overflow-y-auto">
       <h1 className="text-xl font-bold text-slate-100 mb-1">Análisis de Rendimiento</h1>
       <p className="text-sm text-slate-500 mb-5">Forma física, puntos de mejora y estado actual</p>
 
@@ -80,7 +80,7 @@ export default function PerformanceAnalysis() {
         </div>
       )}
 
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
 
         {/* 1 · Aerobic Efficiency */}
         <Section
@@ -119,7 +119,7 @@ export default function PerformanceAnalysis() {
               const color = Math.abs(row.gap) < 8 ? '#22c55e' : Math.abs(row.gap) < 15 ? '#eab308' : '#ef4444'
               return (
                 <div key={row.sport}>
-                  <div className="flex justify-between text-xs mb-1">
+                  <div className="flex flex-wrap justify-between gap-x-3 text-xs mb-1">
                     <span className="text-slate-300">{row.emoji} {row.sport}</span>
                     <span style={{ color }}>
                       {row.actual}% real · {row.ideal}% ideal · {row.gap > 0 ? '+' : ''}{row.gap}pp · {row.hours}h

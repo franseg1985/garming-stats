@@ -10,6 +10,7 @@ function PRTable({ title, prs, icon }: { title: string; prs: PR[]; icon: string 
   return (
     <div className="bg-slate-800/60 border border-slate-700/50 rounded-xl p-4">
       <h2 className="text-sm font-medium text-slate-200 mb-4">{icon} {title}</h2>
+      <div className="overflow-x-auto">
       <table className="w-full text-sm">
         <thead>
           <tr className="text-left text-xs text-slate-500 border-b border-slate-700">
@@ -34,6 +35,7 @@ function PRTable({ title, prs, icon }: { title: string; prs: PR[]; icon: string 
           ))}
         </tbody>
       </table>
+      </div>
     </div>
   )
 }
@@ -44,7 +46,7 @@ export default function Records() {
   const hasAny = Object.values(personalRecords).some(prs => prs.length > 0)
 
   return (
-    <div className="flex-1 p-6 overflow-y-auto">
+    <div className="flex-1 p-4 md:p-6 overflow-y-auto">
       <h1 className="text-xl font-bold text-slate-100 mb-1">Récords Personales</h1>
       <p className="text-sm text-slate-500 mb-6">Mejores tiempos por distancia</p>
 

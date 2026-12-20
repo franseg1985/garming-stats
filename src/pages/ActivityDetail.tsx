@@ -44,11 +44,11 @@ export default function ActivityDetailPage() {
   }
 
   return (
-    <div className="flex-1 p-6 overflow-y-auto">
+    <div className="flex-1 p-4 md:p-6 overflow-y-auto">
       {/* Header */}
       <div className="mb-5">
         <Link to="/activities" className="text-xs text-slate-500 hover:text-slate-300 mb-2 inline-block">← Actividades</Link>
-        <h1 className="text-xl font-bold text-slate-100">{act.title}</h1>
+        <h1 className="text-xl font-bold text-slate-100 break-words">{act.title}</h1>
         <div className="text-sm text-slate-500 mt-0.5">
           {formatDate(act.startTime)} · {sportLabel(act.sport)}
         </div>
@@ -62,7 +62,7 @@ export default function ActivityDetailPage() {
       )}
 
       {/* Key metrics */}
-      <div className="grid grid-cols-4 gap-3 mb-6">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
         <MetricCard label="Distancia" value={formatDistance(act.distance, act.sport)} />
         <MetricCard label="Duración" value={formatDuration(act.duration)} />
         {act.sport === 'running' && act.avgPace
@@ -74,7 +74,7 @@ export default function ActivityDetailPage() {
         <MetricCard label="FC Media" value={act.avgHR > 0 ? act.avgHR : '–'} unit={act.avgHR > 0 ? 'bpm' : ''} />
       </div>
 
-      <div className="grid grid-cols-4 gap-3 mb-6">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
         <MetricCard label="FC Máxima" value={act.maxHR > 0 ? act.maxHR : '–'} unit={act.maxHR > 0 ? 'bpm' : ''} />
         <MetricCard label="Elevación +" value={act.elevationGain} unit="m" />
         {act.tss != null && <MetricCard label="TSS" value={Math.round(act.tss)} />}

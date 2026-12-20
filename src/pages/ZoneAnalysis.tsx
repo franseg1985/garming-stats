@@ -84,8 +84,8 @@ export default function ZoneAnalysis() {
   }, [filtered, settings.maxHR])
 
   return (
-    <div className="flex-1 p-6 overflow-y-auto">
-      <div className="flex items-start justify-between mb-6">
+    <div className="flex-1 p-4 md:p-6 overflow-y-auto">
+      <div className="flex flex-col gap-4 sm:flex-row items-start justify-between mb-6">
         <div>
           <h1 className="text-xl font-bold text-slate-100">Análisis de Zonas</h1>
           <p className="text-sm text-slate-500 mt-0.5">Distribución del tiempo por zonas de FC</p>
@@ -95,7 +95,7 @@ export default function ZoneAnalysis() {
             <button
               key={s}
               onClick={() => setSport(s)}
-              className={`px-3 py-1.5 rounded-md text-sm transition-colors ${
+              className={`px-3 py-2 sm:py-1.5 rounded-md text-sm transition-colors ${
                 sport === s ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-slate-200'
               }`}
             >
@@ -109,7 +109,7 @@ export default function ZoneAnalysis() {
         {HR_ZONE_DEFS.map((def, i) => {
           const pct = totalSeconds > 0 ? (zoneSeconds[i] / totalSeconds) * 100 : 0
           return (
-            <div key={def.zone} className="flex items-center gap-4">
+            <div key={def.zone} className="flex items-center gap-2 sm:gap-4">
               <div className="w-6 text-xs font-medium" style={{ color: def.color }}>Z{def.zone}</div>
               <div className="w-24 text-xs text-slate-400">{def.name}</div>
               <div className="flex-1 bg-slate-800 rounded-full h-3">
@@ -132,7 +132,7 @@ export default function ZoneAnalysis() {
             <BarChart data={weeklyZoneData} margin={{ top: 5, right: 10, bottom: 5, left: 0 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
               <XAxis dataKey="date" tick={{ fill: '#64748b', fontSize: 10 }} />
-              <YAxis tick={{ fill: '#64748b', fontSize: 10 }} unit="h" />
+              <YAxis tick={{ fill: '#64748b', fontSize: 10 }} width={40} unit="h" />
               <Tooltip
                 contentStyle={{ background: '#1e293b', border: '1px solid #334155', borderRadius: 8, fontSize: 12 }}
                 labelStyle={{ color: '#94a3b8' }}
@@ -150,7 +150,7 @@ export default function ZoneAnalysis() {
         <div className="mt-8 space-y-4">
           <h2 className="text-sm font-semibold text-slate-300 uppercase tracking-wider">Desnivel acumulado</h2>
 
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div className="bg-slate-800/60 border border-slate-700/50 rounded-xl p-4">
               <div className="text-xs text-slate-500 mb-1">Total</div>
               <div className="text-2xl font-bold text-emerald-400">{formatElevation(elevationStats.total)}</div>
@@ -173,7 +173,7 @@ export default function ZoneAnalysis() {
                 <BarChart data={weeklyElevationData} margin={{ top: 5, right: 10, bottom: 5, left: 0 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
                   <XAxis dataKey="date" tick={{ fill: '#64748b', fontSize: 10 }} />
-                  <YAxis tick={{ fill: '#64748b', fontSize: 10 }} unit="m" />
+                  <YAxis tick={{ fill: '#64748b', fontSize: 10 }} width={48} unit="m" />
                   <Tooltip
                     contentStyle={{ background: '#1e293b', border: '1px solid #334155', borderRadius: 8, fontSize: 12 }}
                     labelStyle={{ color: '#94a3b8' }}

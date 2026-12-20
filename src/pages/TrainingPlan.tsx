@@ -106,7 +106,7 @@ function WeekCard({ w, details }: { w: WeekResult; details: Record<number, Activ
         </div>
       </button>
       {open && (
-        <div className="mt-4 grid gap-3 lg:grid-cols-3">
+        <div className="mt-4 grid grid-cols-1 gap-3 lg:grid-cols-3">
           {w.sessions.map(s => (
             <SessionRow key={s.plan.id} r={s} zones={s.activity ? zoneSeconds(details[s.activity.id]) : null} />
           ))}
@@ -140,7 +140,7 @@ export default function TrainingPlan() {
       .catch((e: Error) => setError(e.message))
   }, [])
 
-  if (!config) return <div className="flex-1 p-6 text-sm text-slate-400">{error ?? 'Cargando plan...'}</div>
+  if (!config) return <div className="flex-1 p-4 md:p-6 text-sm text-slate-400">{error ?? 'Cargando plan...'}</div>
   return <PlanView config={config} />
 }
 
@@ -201,7 +201,7 @@ function PlanView({ config }: { config: PlanConfig }) {
   })), [results])
 
   return (
-    <div className="flex-1 p-6 overflow-y-auto space-y-6">
+    <div className="flex-1 p-4 md:p-6 overflow-y-auto space-y-6">
       <div>
         <h1 className="text-xl font-bold text-slate-100 mb-1">Plan de entrenamiento</h1>
         <p className="text-sm text-slate-500">
@@ -243,7 +243,7 @@ function PlanView({ config }: { config: PlanConfig }) {
         </div>
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <div className="bg-slate-800/60 border border-slate-700/50 rounded-xl p-4">
           <h2 className="text-sm font-medium text-slate-200 mb-3">Punto de partida (12 semanas previas)</h2>
           {(['outdoor', 'indoor'] as const).map(k => {
@@ -251,7 +251,7 @@ function PlanView({ config }: { config: PlanConfig }) {
             const t = b.z.reduce((x, y) => x + y, 0) || 1
             return (
               <div key={k} className="mb-4">
-                <div className="flex justify-between text-xs text-slate-400 mb-1">
+                <div className="flex flex-wrap justify-between gap-x-3 text-xs text-slate-400 mb-1">
                   <span>{k === 'outdoor' ? 'MTB / exterior' : 'Rodillo'} · {b.n} actividades · {Math.round(b.sec / 3600)} h</span>
                   <span>{b.z.map((s, i) => `Z${i + 1} ${Math.round((s / t) * 100)}%`).join(' · ')}</span>
                 </div>

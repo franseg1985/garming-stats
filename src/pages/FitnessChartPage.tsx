@@ -136,18 +136,18 @@ export default function FitnessChartPage() {
   const formStatus = current ? getFormStatus(current.tsb) : undefined
 
   return (
-    <div className="flex-1 p-6 overflow-y-auto">
+    <div className="flex-1 p-4 md:p-6 overflow-y-auto">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between mb-6">
         <div>
           <h1 className="text-xl font-bold text-slate-100">Fitness & Forma</h1>
           <p className="text-sm text-slate-500 mt-0.5">Evolución de carga CTL/ATL/TSB para ciclismo</p>
         </div>
-        <div className="flex bg-slate-800 rounded-lg p-0.5 gap-0.5 self-start">
+        <div className="flex flex-wrap bg-slate-800 rounded-lg p-0.5 gap-0.5 self-start">
           {RANGES.map(r => (
             <button
               key={r.days}
               onClick={() => setRange(r.days)}
-              className={`px-3 py-1.5 rounded-md text-sm transition-colors ${
+              className={`px-3 py-2 sm:py-1.5 rounded-md text-sm transition-colors ${
                 range === r.days ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-slate-200'
               }`}
             >
@@ -220,9 +220,10 @@ export default function FitnessChartPage() {
                 dataKey="date"
                 tick={{ fill: '#64748b', fontSize: 11 }}
                 tickFormatter={d => formatShortDate(d)}
-                interval={Math.max(0, Math.floor(data.length / 8))}
+                interval="preserveStartEnd"
+                minTickGap={32}
               />
-              <YAxis tick={{ fill: '#64748b', fontSize: 11 }} />
+              <YAxis tick={{ fill: '#64748b', fontSize: 11 }} width={36} />
               <Tooltip
                 contentStyle={{ background: '#1e293b', border: '1px solid #334155', borderRadius: 8, fontSize: 12 }}
                 labelStyle={{ color: '#94a3b8' }}

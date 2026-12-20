@@ -78,7 +78,7 @@ export default function ActivityMap({ coords, sport = 'other', height = 320 }: P
   return (
     <div
       ref={containerRef}
-      className="rounded-xl overflow-hidden border border-slate-700/50"
+      className="isolate rounded-xl overflow-hidden border border-slate-700/50"
       style={{ height }}
     />
   )
