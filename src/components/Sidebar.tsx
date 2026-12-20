@@ -18,7 +18,7 @@ export default function Sidebar() {
   const activities = useActivityStore(s => s.activities)
 
   return (
-    <aside className="w-56 shrink-0 bg-slate-900 border-r border-slate-700/50 flex flex-col min-h-screen">
+    <aside className="w-56 shrink-0 bg-slate-900 border-r border-slate-700/50 flex flex-col sticky top-0 h-screen overflow-y-auto">
       {/* Logo */}
       <div className="px-5 py-5 border-b border-slate-700/50">
         <div className="text-blue-400 font-bold text-lg tracking-tight">Garmin Stats</div>
